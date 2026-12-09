@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The two graphs are arbitrary finite undirected multigraphs with loops and parallel edges allowed.",
+      "id": "finite-multigraphs",
+      "lean_fragment": "def loopyGraphValid (V : Finset ℕ) (E : List LoopyEdge) (loops : ℕ → ℕ) : Prop :=\n  (∀ e ∈ E, e.1 ∈ V ∧ e.2 ∈ V) ∧ ∀ v, v ∉ V → loops v = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex sets and edge occurrences of the two graphs are chosen independently.",
+      "id": "independent-inputs",
+      "lean_fragment": "∀ (V W : Finset ℕ) (E F : List LoopyEdge) (loops otherLoops : ℕ → ℕ),\n    loopyGraphValid V E loops → loopyGraphValid W F otherLoops →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonloop edge $e$, set $L_G=L_{G/e}+tL_{G-e}$, where loopy contraction retains $e$ as a loop at the merged vertex.",
+      "id": "ordinary-recursion",
+      "lean_fragment": "ordinaryLoopy (V.erase b) (E.map (loopyContractEdge a b))\n          (loopyContractLoops loops a b) +\n          MvPolynomial.C Polynomial.X * ordinaryLoopy V E loops",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is multiplicative on disjoint unions. A one-vertex graph with $m$ loops has polynomial $x_m$, and the empty graph has polynomial $1$.",
+      "id": "component-base",
+      "lean_fragment": "| V, [], loops => ∏ v ∈ V, MvPolynomial.X (loops v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each edge contributes once at each endpoint, so each loop contributes twice to its vertex degree.",
+      "id": "degree-convention",
+      "lean_fragment": "def loopyDegree (E : List LoopyEdge) (loops : ℕ → ℕ) (v : ℕ) : ℕ :=\n  2 * loops v + loopyPendingDegree E v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each vertex contributes one entry, so isolated vertices contribute zeros.",
+      "id": "degree-multiset",
+      "lean_fragment": "V.val.map (loopyDegree E loops)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for any two such graphs $G$ and $H$, does $L_G=L_H$ imply",
+      "id": "determination",
+      "lean_fragment": "ordinaryLoopy V E loops = ordinaryLoopy W F otherLoops →\n    loopyDegreeMultiset V E loops = loopyDegreeMultiset W F otherLoops",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c6fddeeb81cb6cc32e625af48a004f00e2ea6ca",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses degree recovery as an implication between equal ordinary Loopy polynomials and equal multisets of degrees for arbitrary independent finite undirected multigraphs. Every vertex supplies one degree and each loop contributes twice.",
+      "credit": "Anatol Kirillov, Gleb Nenashev, Boris Shapiro and Arkady Vaintrob pose Problem 11.4 in arXiv:2609.07728v1. Their Theorem 4.3 handles loopless graphs and their Theorem 6.15 uses the refined polynomial for graphs with loops. TrureTuring records the full positive answer under loopy_determines_degree_multiset.",
+      "motivation": "With loops allowed, the same variable index can arise from a singleton with loops or from a component with several vertices. Problem 11.4 asks whether the ordinary polynomial still determines the number of vertices of each degree.",
+      "statement": "Does the ordinary loopy polynomial $L_G(t,x_0,x_1,\\ldots)$ determine the degree sequence of every finite undirected multigraph $G$, including graphs with loops?\n\nEquivalently, for any two such graphs $G$ and $H$, does $L_G=L_H$ imply\n$$\n\\{\\!\\{\\deg_G(v):v\\in V(G)\\}\\!\\}\n=\n\\{\\!\\{\\deg_H(w):w\\in V(H)\\}\\!\\}\\,?\n$$\nEach vertex contributes one entry, so isolated vertices contribute zeros.",
+      "title": "Kirillov–Nenashev–Shapiro–Vaintrob Problem 11.4 on Degree Recovery from the Loopy Polynomial"
+    },
+    "zh": {
+      "contribution": "冻结目标将度数恢复表述为任意两个独立选取的有限无向多重图的普通 Loopy 多项式相等蕴含其度数多重集相等。每个顶点贡献一项，自环计两次。",
+      "credit": "Anatol Kirillov、Gleb Nenashev、Boris Shapiro 和 Arkady Vaintrob 在 arXiv:2609.07728v1 提出问题 11.4。定理 4.3 处理无自环图，定理 6.15 对允许自环的图使用细化多项式。TrureTuring 将完整肯定解答登记为 loopy_determines_degree_multiset。",
+      "motivation": "允许自环后，带自环的单顶点分量与多顶点分量可能贡献同一变量下标。问题 11.4 询问普通 Loopy 多项式能否恢复每个度数对应的顶点数。",
+      "statement": "有限无向多重图 $G$ 的普通 Loopy 多项式 $L_G(t,x_0,x_1,\\ldots)$ 能否确定它的度数序列，包括 $G$ 带有自环的情形？\n\n等价地，对任意两个这样的图 $G$ 和 $H$，$L_G=L_H$ 是否蕴含\n$$\n\\{\\!\\{\\deg_G(v):v\\in V(G)\\}\\!\\}\n=\n\\{\\!\\{\\deg_H(w):w\\in V(H)\\}\\!\\}\\,?\n$$\n每个顶点贡献一个度数，孤立点贡献 $0$。",
+      "title": "由 Loopy 多项式恢复度数序列（Kirillov、Nenashev、Shapiro 与 Vaintrob 的问题 11.4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-100631-822B-LoopyDegreeSequenceWithLoops",
+  "review_scope": {
+    "boundary_cases": "The empty graph, disconnected graphs, isolates, loops and parallel occurrences are all included. In the graph polynomial, the empty product is one and a loop-only singleton contributes its indexed variable.",
+    "correspondence": {
+      "conclusion": "The complete multisets of graph-theoretic degrees are equal, with one entry per vertex and both incidences of every loop recorded.",
+      "correspondence": "Naturals label finite carriers, lists retain edge occurrences, and the accumulator stores loops. The recursor computes the ordinary invariant and the multiset map forgets the vertex labels of the degree entries.",
+      "definitions": "Definition 1.1 gives ordinary Loopy contraction, deletion, multiplicativity and the singleton loop value. Theorem 6.15 explicitly uses total degree as nonloop degree plus twice the loop count.",
+      "hypotheses": "Two arbitrary valid finite undirected multigraph encodings are given, with equal ordinary Loopy polynomials. Each validity condition constrains only the corresponding carrier, edge occurrences and accumulated loops.",
+      "reviewer": "site-review-VZzW6IK5rCyXDSoappxdZrppdtuTscsUIiEkjxCXEVY",
+      "scope": "The full positive proposition of Problem 11.4, as prompted in §11.1 and Remark 6.17. Problem 11.3 asks for a different invariant, the generalized degree polynomial.",
+      "source_statement": "arXiv:2609.07728v1, §11.1, p. 63, Problem 11.4, also stated in Remark 6.17 on p. 33. It asks whether the ordinary Loopy polynomial determines the degree sequence of an arbitrary graph, loops included."
+    },
+    "dependencies": "Definition 1.1, Proposition 2.1 and Theorem 2.2 identify the ordinary invariant. Theorem 6.15 fixes the total-degree convention. TrureTuring's LoopyEvaluator owns loopy_spec and LoopyDegreeSequence owns loopy_determines_degree_multiset.",
+    "domains": "Finite carriers of natural labels, lists of natural endpoint pairs and loop counts in ℕ. Ordinary polynomials in the independent variables x_m have coefficients in ℤ[t], and degrees form multisets of naturals.",
+    "nonvacuity": "Different labelled copies of a finite multigraph give valid graph representations with equal polynomials. Moving a loop from the list into the accumulator provides another pair even with the same carrier labels.",
+    "preparer": "site-publication-0c6fddeeb81cb6cc32e625af48a004f00e2ea6ca",
+    "reviewer": "site-review-VZzW6IK5rCyXDSoappxdZrppdtuTscsUIiEkjxCXEVY",
+    "source_sha256": "5c5b543ee8b015381820deb27338478aac9937a10eccd5d1c71ca368a936fb9e",
+    "target_digest": "1bad7fdde407f0eedaa4aa3432c983b72d5e29da3dcf0e788bb2a0207ab0ec65"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anatol Kirillov",
+      "Gleb Nenashev",
+      "Boris Shapiro",
+      "Arkady Vaintrob"
+    ],
+    "locator": "arXiv:2609.07728v1. §11.1, p. 63, Problem 11.4. See also Remark 6.17 (pp. 33–34).",
+    "path": "README.md",
+    "prior_credit": "Kirillov, Nenashev, Shapiro, and Vaintrob posed Problem 11.4. Their Theorem 4.3 gives degree recovery from the ordinary invariant for loopless graphs. Theorem 6.15 recovers the joint distribution of loop multiplicity and nonloop degree using the refined invariant. The TrureTuring declaration loopy_determines_degree_multiset proves the full implication in Problem 11.4.",
+    "revision": "0c6fddeeb81cb6cc32e625af48a004f00e2ea6ca",
+    "sha256": "5c5b543ee8b015381820deb27338478aac9937a10eccd5d1c71ca368a936fb9e"
+  },
+  "source_digest": "5c5b543ee8b015381820deb27338478aac9937a10eccd5d1c71ca368a936fb9e",
+  "sources": {
+    "README.md": {
+      "sha256": "5c5b543ee8b015381820deb27338478aac9937a10eccd5d1c71ca368a936fb9e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.Rename\nimport Mathlib.Algebra.Polynomial.Basic\n\nopen scoped BigOperators\n\nabbrev LoopyEdge := ℕ × ℕ\nabbrev OrdinaryLoopyPolynomial := MvPolynomial ℕ (Polynomial ℤ)\n\n/-- All edge endpoints and all nonzero stored loop counts lie in the vertex set. -/\ndef loopyGraphValid (V : Finset ℕ) (E : List LoopyEdge) (loops : ℕ → ℕ) : Prop :=\n  (∀ e ∈ E, e.1 ∈ V ∧ e.2 ∈ V) ∧ ∀ v, v ∉ V → loops v = 0\n\ndef loopyContractVertex (a b v : ℕ) : ℕ :=\n  if v = b then a else v\n\ndef loopyContractEdge (a b : ℕ) (e : LoopyEdge) : LoopyEdge :=\n  (loopyContractVertex a b e.1, loopyContractVertex a b e.2)\n\ndef loopyAddLoop (loops : ℕ → ℕ) (a : ℕ) : ℕ → ℕ :=\n  Function.update loops a (loops a + 1)\n\ndef loopyContractLoops (loops : ℕ → ℕ) (a b : ℕ) : ℕ → ℕ := fun v =>\n  if v = a then loops a + loops b + 1 else if v = b then 0 else loops v\n\n/-- Definition 1.1. Contraction retains the processed edge as a loop, and deletion\nis weighted by the coefficient variable `t`. Pending loops go into the loop count. -/\nnoncomputable def ordinaryLoopy : Finset ℕ → List LoopyEdge → (ℕ → ℕ) →\n    OrdinaryLoopyPolynomial\n  | V, [], loops => ∏ v ∈ V, MvPolynomial.X (loops v)\n  | V, (a, b) :: E, loops =>\n      if a = b then\n        ordinaryLoopy V E (loopyAddLoop loops a)\n      else\n        ordinaryLoopy (V.erase b) (E.map (loopyContractEdge a b))\n          (loopyContractLoops loops a b) +\n          MvPolynomial.C Polynomial.X * ordinaryLoopy V E loops\ntermination_by V E loops => E.length\ndecreasing_by all_goals simp_wf\n\ndef loopyIncidence (e : LoopyEdge) (v : ℕ) : ℕ :=\n  (if e.1 = v then 1 else 0) + if e.2 = v then 1 else 0\n\ndef loopyPendingDegree : List LoopyEdge → ℕ → ℕ\n  | [], _ => 0\n  | e :: E, v => loopyIncidence e v + loopyPendingDegree E v\n\ndef loopyDegree (E : List LoopyEdge) (loops : ℕ → ℕ) (v : ℕ) : ℕ :=\n  2 * loops v + loopyPendingDegree E v\n\n/-- Each vertex contributes one degree, including an isolated vertex of degree zero. -/\ndef loopyDegreeMultiset (V : Finset ℕ) (E : List LoopyEdge) (loops : ℕ → ℕ) :\n    Multiset ℕ :=\n  V.val.map (loopyDegree E loops)\n\n/-- Kirillov–Nenashev–Shapiro–Vaintrob, arXiv:2609.07728v1, Problem 11.4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V W : Finset ℕ) (E F : List LoopyEdge) (loops otherLoops : ℕ → ℕ),\n    loopyGraphValid V E loops → loopyGraphValid W F otherLoops →\n    ordinaryLoopy V E loops = ordinaryLoopy W F otherLoops →\n    loopyDegreeMultiset V E loops = loopyDegreeMultiset W F otherLoops\n",
+    "state": "preparing",
+    "target_digest": "1bad7fdde407f0eedaa4aa3432c983b72d5e29da3dcf0e788bb2a0207ab0ec65"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Repeated pairs represent parallel edges and diagonal pairs represent loops. An empty list and any finite carrier are allowed.",
+      "clause": "finite-multigraphs",
+      "conclusion": "Every finite undirected multigraph can be encoded by choosing distinct natural labels and listing its edge occurrences once, with initial accumulator zero.",
+      "definitions": "A vertex set is a Finset of natural labels. Each occurrence in the list represents one undirected edge, and the loop accumulator records further loops.",
+      "dependencies": "Definition 1.1 takes graphs with loops and multiple edges. Proposition 2.1 supplies choice independence for the ordinary invariant.",
+      "hypotheses": "Validity places both endpoints of every pending occurrence in the carrier and forces accumulated loop counts to vanish outside it.",
+      "nonvacuity": "For instance, one vertex with two loops and a separate isolated vertex gives a valid encoding using repeated diagonal pairs.",
+      "quantifiers": "Each graph ranges independently over a finite vertex set, a list of endpoint pairs and a natural-valued loop accumulator.",
+      "scope_and_credit": "Kirillov, Nenashev, Shapiro and Vaintrob ask for arbitrary graphs with loops in Problem 11.4. Numbered vertices serve as a representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The carrier sizes, edge counts and numbers of components can vary independently in the quantifiers, and either carrier may be empty.",
+      "clause": "independent-inputs",
+      "conclusion": "Equality of polynomial values must force the conclusion for each pair of valid representations, regardless of how the vertices and edges were encoded.",
+      "definitions": "The two finite sets use the same label type and each may choose its own labels. A vertex label shared between sets imposes no identification.",
+      "dependencies": "The pairwise implication expresses that the degree multiset is constant on each fiber of the map from graphs to ordinary polynomials.",
+      "hypotheses": "The two validity premises are separate. The implication applies after assuming equality of the ordinary polynomials.",
+      "nonvacuity": "Two differently labelled edgeless graphs on the same finite number of vertices give examples of distinct valid representations with equal polynomials.",
+      "quantifiers": "The three inputs of each representation are universally quantified. Each graph retains its own finite carrier, list and accumulator.",
+      "scope_and_credit": "The pairwise form implements the authors' determination question in full, including pairs of graphs with loops.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parallel occurrences between the merged vertices turn into pending loops. Each later moves to the accumulator with no deletion term.",
+      "clause": "ordinary-recursion",
+      "conclusion": "The contraction and t-weighted deletion terms are added. Deletion leaves the carrier and accumulator as they were and consumes just the head occurrence.",
+      "definitions": "The coefficient polynomial variable Polynomial.X represents t. The contraction relabels b as a and adds the two loop counts and one for the processed edge.",
+      "dependencies": "The recursor decreases the list length. Definition 1.1(i) supplies the graph equation and Proposition 2.1 makes the choice of pending edge immaterial.",
+      "hypotheses": "The displayed recurrence is used when the head endpoints are distinct. The equality case moves the head loop into the accumulator.",
+      "nonvacuity": "For a pair of vertices joined by one edge, contraction gives x_1 and weighted deletion gives t(x_0)^2.",
+      "quantifiers": "The recursor uses the first pending occurrence and applies the appropriate equation at every recursive state.",
+      "scope_and_credit": "This is the authors' ordinary Loopy recurrence on page 3, with each branch represented directly on a list and a finite carrier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product over an empty carrier is 1. An isolated vertex contributes x_0, and a single vertex with m loops contributes x_m.",
+      "clause": "component-base",
+      "conclusion": "The product over all vertices makes a loop-only disjoint union multiplicative. The general disjoint-union law follows by the nonloop recurrence or Proposition 2.1.",
+      "definitions": "Each MvPolynomial.X index refers to x_m for the number m of loops at that vertex. The coefficient ring is the integer polynomial ring in t.",
+      "dependencies": "Definition 1.1(ii)–(iii) gives the product and singleton rules. The forest expansion in Theorem 2.2 has the same empty-product normalization.",
+      "hypotheses": "The branch applies when all pending occurrences have been consumed. Components with only stored loops then consist of one vertex each.",
+      "nonvacuity": "Two loop-only components with loop counts zero and two give the product x_0 x_2, irrespective of their two vertex labels.",
+      "quantifiers": "The empty pending list branch covers every finite carrier and every collection of accumulated vertex loop counts.",
+      "scope_and_credit": "The product implements the authors' ordinary Loopy coordinates, whose index is the number of terminal loops at a single vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A list occurrence (v,v) contributes two, a stored loop contributes two and an isolated vertex contributes zero.",
+      "clause": "degree-convention",
+      "conclusion": "The resulting natural number is the ordinary graph-theoretic degree, including both ends of a loop and the multiplicity of parallel edges.",
+      "definitions": "The pending-degree sum counts the two endpoint indicators of every list occurrence, and twice the accumulator count adds the loops stored at the vertex.",
+      "dependencies": "The formula agrees with the authors' d_G(v) = δ_G(v) + 2ℓ_G(v) in the proof of Theorem 6.15 on page 33.",
+      "hypotheses": "The carrier validity conditions ensure all stored incidences belong to actual vertices. The degree computation requires no connectedness premise.",
+      "nonvacuity": "A vertex with two parallel edges to another vertex and one loop has degree four. The loop can be listed or accumulated.",
+      "quantifiers": "The degree rule is applied at each vertex, for every valid graph and every permissible split of its loops between list and accumulator.",
+      "scope_and_credit": "The degree convention is the one used for Problem 11.4. The refined result in Theorem 6.15 serves here to identify the convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty carrier maps to the empty multiset. Isolates are kept even in a disconnected graph with loops in another component.",
+      "clause": "degree-multiset",
+      "conclusion": "The number of vertices at any natural degree agrees across the two graphs if their resulting degree multisets are equal.",
+      "definitions": "A multiset forgets vertex labels and presentation order while preserving every degree multiplicity. Sorting the entries gives the degree sequence.",
+      "dependencies": "The degree convention comes from section 6.5. Section 11.1 asks for the degree sequence, whose graph-invariant form is this multiset.",
+      "hypotheses": "The degree function is evaluated with each graph's own edge list and loop accumulator before comparing the multisets.",
+      "nonvacuity": "A graph on two vertices with one loop at one vertex and no other edges has degree multiset containing zero and two.",
+      "quantifiers": "Mapping the carrier counts each vertex exactly once, with equal degrees repeated according to how many vertices attain them.",
+      "scope_and_credit": "The conclusion of the authors' Problem 11.4 includes the degree zero and all other degree multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim includes loops, parallel edges, isolated vertices, disconnected graphs and empty graphs, with no common order assumption.",
+      "clause": "determination",
+      "conclusion": "The equality of ordinary Loopy polynomials implies equality of complete degree multisets. This is the positive direction of Problem 11.4.",
+      "definitions": "Equality is in MvPolynomial ℕ (Polynomial ℤ) for the ordinary Loopy invariant. The conclusion compares multisets of natural degrees.",
+      "dependencies": "Theorem 4.3 proves the loopless special case and Theorem 6.15 uses the refined invariant. The TrureTuring degree theorem matches the full antecedents and conclusion.",
+      "hypotheses": "Both validities and ordinary polynomial equality are the antecedents. Theorem 4.3's loopless restriction has no counterpart in the target.",
+      "nonvacuity": "Distinct encodings of a one-loop graph using a listed loop versus one accumulated loop have equal ordinary polynomials and the same degree.",
+      "quantifiers": "The implication holds for every independently chosen pair of valid finite multigraph encodings, including different labellings.",
+      "scope_and_credit": "The original authors pose the question in Remark 6.17 and Problem 11.4. The proof registration credits the full affirmative result to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ade5ab88e932ebe8bea6a900b536622e20764f500f0ab7caa534b15c39281c5",
+  "repository": "lean4human/L4H-20261209-100631-822B-LoopyDegreeSequenceWithLoops",
+  "reviewer_operation": "site-review-VZzW6IK5rCyXDSoappxdZrppdtuTscsUIiEkjxCXEVY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived arXiv v1 PDF states in Problem 11.4 on page 63 that the ordinary Loopy polynomial should determine the degree sequence for arbitrary graphs with loops, and Remark 6.17 on page 33 repeats the question. Definition 1.1 and Proposition 2.1 supply the ordinary invariant and its well-definedness. The proof of Theorem 6.15 fixes the convention that a loop contributes two to degree. The frozen manuscript states the full pairwise determination question. Its Lean counterpart encodes every finite multigraph via independent natural labels, occurrences and available loop counts, with validity only enforcing the carrier. The recursor matches the stated invariant and the degree multiset retains every vertex. Ordinary polynomial equality implies equality of the two multisets, exactly the condition for the degree sequence to be determined on each fiber. The paper credits the loopless result to Theorem 4.3 and the refined result to Theorem 6.15. The later general formal proof is credited to TrureTuring.",
+  "source_digest": "5c5b543ee8b015381820deb27338478aac9937a10eccd5d1c71ca368a936fb9e",
+  "target_id": "proposition"
+}

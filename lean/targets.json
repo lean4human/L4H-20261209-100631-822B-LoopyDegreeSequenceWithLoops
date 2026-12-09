@@ -24,6 +24,30 @@
           "value": "允许自环之后，本题检验普通不变量是否仍保留了恢复各个度数对应顶点数所需的信息，其中也包括度数为零的顶点。在删边与收缩展开中，带自环的单顶点分量和含多个顶点的分量可能使用同一个变量下标。恢复度数序列可以判明细化不变量的这一部分信息能否在特化后保留下来。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph, disconnected graphs, isolates, loops and parallel occurrences are all included. In the graph polynomial, the empty product is one and a loop-only singleton contributes its indexed variable.",
+        "correspondence": {
+          "conclusion": "The complete multisets of graph-theoretic degrees are equal, with one entry per vertex and both incidences of every loop recorded.",
+          "correspondence": "Naturals label finite carriers, lists retain edge occurrences, and the accumulator stores loops. The recursor computes the ordinary invariant and the multiset map forgets the vertex labels of the degree entries.",
+          "definitions": "Definition 1.1 gives ordinary Loopy contraction, deletion, multiplicativity and the singleton loop value. Theorem 6.15 explicitly uses total degree as nonloop degree plus twice the loop count.",
+          "hypotheses": "Two arbitrary valid finite undirected multigraph encodings are given, with equal ordinary Loopy polynomials. Each validity condition constrains only the corresponding carrier, edge occurrences and accumulated loops.",
+          "reviewer": "site-review-VZzW6IK5rCyXDSoappxdZrppdtuTscsUIiEkjxCXEVY",
+          "scope": "The full positive proposition of Problem 11.4, as prompted in §11.1 and Remark 6.17. Problem 11.3 asks for a different invariant, the generalized degree polynomial.",
+          "source_statement": "arXiv:2609.07728v1, §11.1, p. 63, Problem 11.4, also stated in Remark 6.17 on p. 33. It asks whether the ordinary Loopy polynomial determines the degree sequence of an arbitrary graph, loops included."
+        },
+        "dependencies": "Definition 1.1, Proposition 2.1 and Theorem 2.2 identify the ordinary invariant. Theorem 6.15 fixes the total-degree convention. TrureTuring's LoopyEvaluator owns loopy_spec and LoopyDegreeSequence owns loopy_determines_degree_multiset.",
+        "domains": "Finite carriers of natural labels, lists of natural endpoint pairs and loop counts in ℕ. Ordinary polynomials in the independent variables x_m have coefficients in ℤ[t], and degrees form multisets of naturals.",
+        "evidence": {
+          "audit_sha256": "37c4b941eaf938755d93c3e03aabc14b1d2c3c99bfc356e9131bd1535d8f2061",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ade5ab88e932ebe8bea6a900b536622e20764f500f0ab7caa534b15c39281c5"
+        },
+        "nonvacuity": "Different labelled copies of a finite multigraph give valid graph representations with equal polynomials. Moving a loop from the list into the accumulator provides another pair even with the same carrier labels.",
+        "preparer": "site-publication-0c6fddeeb81cb6cc32e625af48a004f00e2ea6ca",
+        "reviewer": "site-review-VZzW6IK5rCyXDSoappxdZrppdtuTscsUIiEkjxCXEVY",
+        "source_sha256": "5c5b543ee8b015381820deb27338478aac9937a10eccd5d1c71ca368a936fb9e",
+        "target_digest": "1bad7fdde407f0eedaa4aa3432c983b72d5e29da3dcf0e788bb2a0207ab0ec65"
+      },
       "source": {
         "authors": [
           "Anatol Kirillov",
@@ -37,7 +61,7 @@
         "revision": "0c6fddeeb81cb6cc32e625af48a004f00e2ea6ca",
         "sha256": "5c5b543ee8b015381820deb27338478aac9937a10eccd5d1c71ca368a936fb9e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1bad7fdde407f0eedaa4aa3432c983b72d5e29da3dcf0e788bb2a0207ab0ec65"
     }
   }
