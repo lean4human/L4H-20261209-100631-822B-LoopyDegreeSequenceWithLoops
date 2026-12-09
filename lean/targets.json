@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-100631-822B-LoopyDegreeSequenceWithLoops",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the ordinary loopy polynomial $L_G(t,x_0,x_1,\\ldots)$ determine the degree sequence of every finite undirected multigraph $G$, including graphs with loops?\n\nEquivalently, for any two such graphs $G$ and $H$, does $L_G=L_H$ imply\n$$\n\\{\\!\\{\\deg_G(v):v\\in V(G)\\}\\!\\}\n=\n\\{\\!\\{\\deg_H(w):w\\in V(H)\\}\\!\\}\\,?\n$$\nEach vertex contributes one entry, so isolated vertices contribute zeros.",
+          "title": "Kirillov–Nenashev–Shapiro–Vaintrob Problem 11.4 on Degree Recovery from the Loopy Polynomial",
+          "value": "The question asks whether the ordinary invariant retains enough information to find the number of vertices of each degree, including degree zero, once loops may contribute to those degrees. In the deletion–contraction expansion, an index on a singleton carrying loops can also occur on a component with several vertices. Degree recovery therefore tests how much information survives the specialization from the refined invariant."
+        },
+        "zh": {
+          "statement": "有限无向多重图 $G$ 的普通 Loopy 多项式 $L_G(t,x_0,x_1,\\ldots)$ 能否确定它的度数序列，包括 $G$ 带有自环的情形？\n\n等价地，对任意两个这样的图 $G$ 和 $H$，$L_G=L_H$ 是否蕴含\n$$\n\\{\\!\\{\\deg_G(v):v\\in V(G)\\}\\!\\}\n=\n\\{\\!\\{\\deg_H(w):w\\in V(H)\\}\\!\\}\\,?\n$$\n每个顶点贡献一个度数，孤立点贡献 $0$。",
+          "title": "由 Loopy 多项式恢复度数序列（Kirillov、Nenashev、Shapiro 与 Vaintrob 的问题 11.4）",
+          "value": "允许自环之后，本题检验普通不变量是否仍保留了恢复各个度数对应顶点数所需的信息，其中也包括度数为零的顶点。在删边与收缩展开中，带自环的单顶点分量和含多个顶点的分量可能使用同一个变量下标。恢复度数序列可以判明细化不变量的这一部分信息能否在特化后保留下来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anatol Kirillov",
+          "Gleb Nenashev",
+          "Boris Shapiro",
+          "Arkady Vaintrob"
+        ],
+        "locator": "arXiv:2609.07728v1. §11.1, p. 63, Problem 11.4. See also Remark 6.17 (pp. 33–34).",
+        "path": "README.md",
+        "prior_credit": "Kirillov, Nenashev, Shapiro, and Vaintrob posed Problem 11.4. Their Theorem 4.3 gives degree recovery from the ordinary invariant for loopless graphs. Theorem 6.15 recovers the joint distribution of loop multiplicity and nonloop degree using the refined invariant. The TrureTuring declaration loopy_determines_degree_multiset proves the full implication in Problem 11.4.",
+        "revision": "0c6fddeeb81cb6cc32e625af48a004f00e2ea6ca",
+        "sha256": "5c5b543ee8b015381820deb27338478aac9937a10eccd5d1c71ca368a936fb9e"
+      },
+      "state": "preparing",
+      "target_digest": "1bad7fdde407f0eedaa4aa3432c983b72d5e29da3dcf0e788bb2a0207ab0ec65"
+    }
+  }
 }
