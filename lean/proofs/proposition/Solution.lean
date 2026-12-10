@@ -18,15 +18,19 @@ private theorem ordinaryLoopy_eq_upstream
         rw [← hlen, List.length_cons]
         exact Nat.lt_succ_self _
       by_cases hab : a = b
-      · simpa only [ordinaryLoopy, loopyAux, if_pos hab] using
+      · have hAddLoop : loopyAddLoop loops a = addLoop loops a := rfl
+        simpa only [ordinaryLoopy, loopyAux, ite_eq_left hab, ← hAddLoop] using
           ih E.length hlt V E (loopyAddLoop loops a) rfl
-      · have hmap : (E.map (loopyContractEdge a b)).length = E.length :=
+      · have hContractEdge : loopyContractEdge a b = contractEdge a b := rfl
+        have hContractLoops : loopyContractLoops loops a b = contractLoops loops a b := rfl
+        have hmap : (E.map (loopyContractEdge a b)).length = E.length :=
           by simp only [List.length_map]
         have hcontract :=
           ih E.length hlt (V.erase b) (E.map (loopyContractEdge a b))
             (loopyContractLoops loops a b) hmap
         have hdelete := ih E.length hlt V E loops rfl
-        simpa only [ordinaryLoopy, loopyAux, if_neg hab] using
+        simpa only [ordinaryLoopy, loopyAux, ite_eq_right hab, ← hContractEdge,
+          ← hContractLoops] using
           congrArg₂ (fun p q : OrdinaryLoopyPolynomial => p + MvPolynomial.C Polynomial.X * q)
             hcontract hdelete
 
